@@ -9,15 +9,15 @@ Apply by hand with `--file`. Do not use `d1 migrations apply` unless you are sta
 ```bash
 # Production (schema + the Jag admin row only)
 npx wrangler d1 execute marks-db --remote --file=migrations/0001_initial.sql
-node scripts/set-admin-password.mjs --db marks-db
+node scripts/set-admin-password.mjs --db marks-db --remote
 
 # Preview (schema + demo users / bookmarks). NEVER run 0002 against marks-db.
 npx wrangler d1 execute marks-db-preview --remote --file=migrations/0001_initial.sql
 npx wrangler d1 execute marks-db-preview --remote --file=migrations/0002_preview_seed.sql
-node scripts/set-admin-password.mjs --db marks-db-preview
+node scripts/set-admin-password.mjs --db marks-db-preview --remote
 ```
 
-`0001` inserts Jag (`jmandava`, first name Jag, last name Mandava, admin, approved) with a placeholder password hash. `set-admin-password.mjs` reads `~/marks-admin-password.txt` (mode 600) on the Mac, hashes it with PBKDF2-SHA256 (100k, per-user salt), and updates id 1. The plaintext password is never committed, logged, or printed.
+`0001` inserts Jag (`jmandava`, first name Jag, last name Mandava, admin, approved) with a placeholder password hash. `set-admin-password.mjs` defaults to the local D1 and requires an explicit `--remote` to update a Cloudflare database. It reads `~/marks-admin-password.txt` (mode 600) on the Mac, hashes it with PBKDF2-SHA256 (100k, per-user salt), and updates id 1. The plaintext password is never committed, logged, or printed.
 
 ## Preview safety
 

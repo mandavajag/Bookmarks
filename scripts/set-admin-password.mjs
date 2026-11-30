@@ -4,8 +4,10 @@
  * Reads the plaintext ONLY from ~/marks-admin-password.txt (mode 600). Never prints it.
  *
  *   node scripts/set-admin-password.mjs --db marks-db
- *   node scripts/set-admin-password.mjs --db marks-db-preview
+ *   node scripts/set-admin-password.mjs --db marks-db --remote
+ *   node scripts/set-admin-password.mjs --db marks-db-preview --remote
  *
+ * Defaults to the local D1. Pass --remote explicitly to target Cloudflare.
  * Refuses to run against any database that is not a marks-db*.
  */
 import { readFileSync, writeFileSync, unlinkSync, chmodSync, existsSync } from 'node:fs';
@@ -17,10 +19,17 @@ import { spawnSync } from 'node:child_process';
 const ALLOWED = new Set(['marks-db', 'marks-db-preview']);
 const argI = process.argv.indexOf('--db');
 const db = argI >= 0 ? process.argv[argI + 1] : '';
-const remote = !process.argv.includes('--local');
+const hasRemote = process.argv.includes('--remote');
+const hasLocal = process.argv.includes('--local');
+if (hasRemote && hasLocal) {
+  console.error('Pass only one of --local or --remote.');
+  process.exit(1);
+}
+const remote = hasRemote;
 
 if (!ALLOWED.has(db)) {
-  console.error('Usage: node scripts/set-admin-password.mjs --db marks-db|marks-db-preview [--local]');
+  console.error('Usage: node scripts/set-admin-password.mjs --db marks-db|marks-db-preview [--local|--remote]');
+  console.error('Defaults to local D1. Pass --remote to update a Cloudflare database.');
   console.error('Refusing to run: database name must be marks-db or marks-db-preview.');
   process.exit(1);
 }
