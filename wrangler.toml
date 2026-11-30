@@ -1,0 +1,21 @@
+name = "marks-jag"
+compatibility_date = "2024-12-01"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "marks-db"
+database_id = "02a47565-f2da-4e1e-ad3d-ab79549b0ceb"
+
+[vars]
+ENVIRONMENT = "production"
+
+# Preview deployments (any branch other than production) use a SEPARATE throwaway
+# database so that tests never touch the live marks-db.
+[env.preview.vars]
+ENVIRONMENT = "preview"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "marks-db-preview"
+database_id = "3f9d5ab8-81f3-4386-85de-38a55613af1e"

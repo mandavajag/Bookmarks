@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+  --color-brand: #2563EB;
+  --color-brand-hover: #1D4ED8;
+  --color-ink: #0F172A;
+  --color-muted: #64748B;
+  --color-line: #E2E8F0;
+  --color-wash: #F8FAFC;
+  --color-approve: #16A34A;
+  --color-approve-hover: #15803D;
+  --color-reject: #EF4444;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-tap-highlight-color: transparent; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root { min-height: 100dvh; }
+
+.input {
+  display: block;
+  width: 100%;
+  border: 1px solid #E2E8F0;
+  border-radius: 0.75rem;
+  background: #fff;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.95rem;
+  color: var(--color-ink);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.input::placeholder { color: #94A3B8; }
+.input:focus {
+  border-color: #2563EB;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 0;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s, box-shadow 0.15s;
+}
+.btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.35);
+}
+.btn:disabled { opacity: 0.55; cursor: default; pointer-events: none; }
+
+.btn-primary {
+  background: #2563EB;
+  color: #fff;
+  padding: 0.75rem 1.1rem;
+}
+.btn-primary:hover { background: #1D4ED8; }
+
+.btn-approve {
+  background: #16A34A;
+  color: #fff;
+  padding: 0.5rem 0.95rem;
+  border-radius: 0.7rem;
+}
+.btn-approve:hover { background: #15803D; }
+
+.btn-reject {
+  background: #FEF2F2;
+  color: #EF4444;
+  padding: 0.5rem 0.95rem;
+  border-radius: 0.7rem;
+  border: 1px solid #FECACA;
+}
+.btn-reject:hover { background: #FEE2E2; }
+
+.label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #0F172A;
+  margin-bottom: 0.35rem;
+}
